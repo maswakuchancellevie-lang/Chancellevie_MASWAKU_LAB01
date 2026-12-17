@@ -1,0 +1,19 @@
+# LAB-01 - MinIO (Data Lake UPL) - Docker Compose
+# Les identifiants sont lus depuis le fichier .env (non versionne).
+# Image : les images officielles MinIO ne sont plus publiees sur
+# quay.io / Docker Hub depuis fin 2025 ; image communautaire pgsty/minio.
+# Pour un deploiement reproductible, remplacer "latest" par un tag teste.
+services:
+  minio:
+    image: pgsty/minio:latest
+    container_name: upl-minio
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"   # API S3
+      - "9001:9001"   # Console web
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    volumes:
+      - ./data:/data
+    restart: unless-stopped

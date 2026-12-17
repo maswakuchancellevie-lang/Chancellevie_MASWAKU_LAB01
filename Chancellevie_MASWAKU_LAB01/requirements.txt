@@ -1,0 +1,24 @@
+# LAB-01 - UPL Mining Data Platform - dependances Python (environnement .venv_lab)
+# Python 3.12 (Ubuntu 24.04)
+# Versions epinglees : celles verifiees dans l'environnement du lab.
+# Pour figer l'environnement exact : pip freeze > requirements.lock.txt
+
+# Pipelines ETL
+kedro==1.9.0
+
+# Data Lake MinIO (API S3)
+boto3==1.43.117
+s3fs==2026.9.0
+
+# Connexion SQL Server (ODBC Driver 18 requis au niveau systeme)
+pyodbc
+sqlalchemy
+
+# Traitement des donnees
+pandas
+numpy
+pyarrow
+openpyxl
+
+# Configuration
+python-dotenv
